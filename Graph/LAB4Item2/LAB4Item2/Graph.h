@@ -5,24 +5,35 @@
 #include <queue>
 #include <iostream>
 #include <stdexcept>
+#include <stack>
+#include <algorithm>
 
 class Graph {
 private:
-    size_t vertexCount;
-    std::vector<std::vector<bool>> adjacencyMatrix;
-    std::vector<int> indegree;
-    std::vector<int> outdegree;
+    struct Vertex {
+        std::vector<size_t> predecessors; 
+        std::vector<size_t> successors;    
+        int indegree = 0;
+        int outdegree = 0;
+    };
 
-    // 检查顶点索引是否有效
+    size_t vertexCount;
+    std::vector<Vertex> vertices; 
+
+
     bool isValidVertex(size_t v) const { return v < vertexCount; }
 
-public:
-    // 构造函数
-    explicit Graph(size_t vertexCount = 10);
+    // DFS拓扑排序辅助函数
+    void dfsTopo(size_t v, std::vector<bool>& visited, std::vector<bool>& recStack,
+        std::vector<size_t>& result) const;
 
-    // 禁止拷贝构造和赋值（或实现深拷贝）
-    Graph(const Graph&) = delete;
-    Graph& operator=(const Graph&) = delete;
+    // DFS逆拓扑排序辅助函数
+    void dfsInverseTopo(size_t v, std::vector<bool>& visited,
+        std::vector<size_t>& result) const;
+
+public:
+
+    explicit Graph(size_t vertexCount = 10);
 
     // 添加边
     void addEdge(size_t v1, size_t v2);
@@ -33,8 +44,8 @@ public:
     // 检查边是否存在
     bool edgeExists(size_t v1, size_t v2) const;
 
-    // 打印邻接矩阵
-    void printMatrix() const;
+    // 打印邻接信息
+    void printAdjacency() const;
 
     // 打印顶点度信息
     void printDegrees() const;
@@ -42,7 +53,22 @@ public:
     // 拓扑排序
     std::vector<size_t> topologicalSort() const;
 
-    // 获取顶点数
+    // 逆拓扑排序
+    std::vector<size_t> inverseTopologicalSort() const;
+
+    // BFS拓扑排序
+    std::vector<size_t> topologicalSortBFS() const;
+
+    // BFS逆拓扑排序
+    std::vector<size_t> inverseTopologicalSortBFS() const;
+
+    // DFS拓扑排序
+    std::vector<size_t> topologicalSortDFS() const;
+
+    // DFS逆拓扑排序
+    std::vector<size_t> inverseTopologicalSortDFS() const;
+
+
     size_t getVertexCount() const { return vertexCount; }
 };
 

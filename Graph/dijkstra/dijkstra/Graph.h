@@ -10,6 +10,8 @@
 #include <functional>
 #include<set>
 
+#include <iomanip> 
+
 class Graph {
 private:
 
@@ -39,6 +41,13 @@ private:
     std::vector<Vertex> vertices;
     std::unordered_map<std::string, int> vertexMap; // 顶点名到索引的映射
 
+    // Floyd算法相关
+    std::vector<std::vector<int>> distMatrix; // 所有顶点对的最短距离
+    std::vector<std::vector<int>> nextMatrix; // 路径重建矩阵
+
+    // Floyd算法实现
+    void floydWarshall();
+
     // Dijkstra算法实现
     void dijkstra(int startIndex);
 
@@ -54,6 +63,9 @@ private:
     // 并查集相关函数
     int findSet(std::vector<int>& parent, int i);
     void unionSet(std::vector<int>& parent, std::vector<int>& rank, int x, int y);
+
+    // 重建路径
+    std::vector<int> reconstructPath(int u, int v) const;
 public:
 
  
@@ -84,6 +96,9 @@ public:
     // 计算最小生成树（Kruskal算法）
     void calculateMSTKruskal();
 
+    // 计算所有顶点对最短路径（Floyd-Warshall）
+    void calculateAllPairsShortestPaths();
+
     // 打印最短路径
     void printShortestPath(const std::string& end) const;
 
@@ -95,6 +110,12 @@ public:
 
     // 打印最小生成树（Kruskal算法结果）
     void printKruskalMST(const std::vector<Edge>& mstEdges) const;
+
+    // 打印所有顶点对最短路径
+    void printAllPairsShortestPaths() const;
+
+    // 打印特定顶点对最短路径
+    void printPathBetween(const std::string& from, const std::string& to) const;
 };
 
 #endif
