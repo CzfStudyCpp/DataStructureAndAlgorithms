@@ -23,6 +23,9 @@ public :
 	void insert(const int& x);
 	void remove(const int& x);
 	void print();
+	void printInorder();
+	void printTree();
+
 private:
 	static const int Allowd = 1;
 	void insert(const int& x, Node*& t);
@@ -32,8 +35,10 @@ private:
 	void  doubleWithLeftChild(Node*& t);
 	void  doubleWithRightChild(Node*& t);
 	void print(Node*t);
+	void printInorder(Node* t);
 	Node* findMin(Node* t) const;
 	void remove(const int& x, Node*& t);
+	void printTree(Node* t, int depth);
 
 
 };

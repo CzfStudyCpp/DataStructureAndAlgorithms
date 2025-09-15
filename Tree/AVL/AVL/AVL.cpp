@@ -29,6 +29,17 @@ void AVL::print()
         print(root);
 }
 
+void AVL::printInorder()
+{
+    if (root != nullptr)
+        printInorder(root);
+}
+
+void AVL::printTree()
+{
+    printTree(root, 0);
+}
+
 void AVL::insert(const int& x, Node*& t)
 {
     if (t == nullptr)
@@ -63,6 +74,7 @@ void AVL::rotateWithLeftChild(Node*& t)
     t->height = std::max(height(t->left), height(t->right)) + 1;
     k1->height = std::max(height(k1->left), height(k1->right)) + 1;
     t = k1;
+    std::cout << "完成一次LL单旋转\n";
 }
 void AVL::rotateWithRightChild(Node*& t)
 {
@@ -72,18 +84,21 @@ void AVL::rotateWithRightChild(Node*& t)
     t->height = std::max(height(t->left), height(t->right)) + 1;
     k1->height = std::max(height(k1->left), height(k1->right)) + 1;
     t = k1;
+    std::cout << "完成一次RR单旋转\n";
 }
 
 void AVL::doubleWithLeftChild(Node*& t)
 {
     rotateWithRightChild(t->left);
     rotateWithLeftChild(t);
+    std::cout << "完成一次LR双旋转\n";
 }
 
 void AVL::doubleWithRightChild(Node*& t)
 {
     rotateWithLeftChild(t->right);
     rotateWithRightChild(t);
+    std::cout << "完成一次RL双旋转\n";
 }
 
 void AVL::print(Node* t)
@@ -93,9 +108,21 @@ void AVL::print(Node* t)
         return void (0);
     }
     print(t->left);
-   
     print(t->right);
     std::cout << t->data << " ";
+    
+}
+
+void AVL::printInorder(Node* t)
+{
+    if (t == nullptr)
+    {
+        return void(0);
+    }
+    printInorder(t->left);
+    std::cout << t->data << " ";
+    printInorder(t->right);
+  
 }
 
 void AVL::remove(const int& x, Node*& t)
@@ -124,8 +151,26 @@ void AVL::remove(const int& x, Node*& t)
         }
     }
 
-
+    if (t == nullptr) return;
     balance(t);
+    t->height = std::max(height(t->left), height(t->right)) + 1; 
+}
+
+void AVL::printTree(Node* t, int depth)
+{
+    if (t == nullptr) return;
+
+    // 先打印右子树（上方）
+    printTree(t->right, depth + 1);
+
+    // 打印当前节点
+    for (int i = 0; i < depth; i++) {
+        std::cout << "   ";
+    }
+    std::cout << t->data << "(" << t->height << ")" << std::endl;
+
+    // 再打印左子树（下方）
+    printTree(t->left, depth + 1);
 }
 
 

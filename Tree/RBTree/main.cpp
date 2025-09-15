@@ -21,10 +21,8 @@ int main() {
         rbTree.insert(numbers[i]); // 插入红黑树
     }
 
-    std::cout << "\n\n红黑树结构（中序遍历）:" << std::endl;
-    rbTree.printTree("中序遍历"); // 打印红黑树结构
-    std::cout << "\n\n红黑树结构（层级遍历）:" << std::endl;
-    rbTree.printTree("层级遍历"); // 打印红黑树结构
+    std::cout << "\n\n红黑树结构:" << std::endl;
+    rbTree.printTree("完成构造后的遍历"); 
     // **测试查找功能**
     std::cout << "\n\n查找测试: " << std::endl;
     std::cout << "是否包含 45? " << (rbTree.contains(45) ? "是" : "否") << std::endl;
@@ -33,25 +31,24 @@ int main() {
 
     // **测试删除功能**
     std::cout << "\n\n删除操作: " << std::endl;
-    std::cout << "删除 45" << std::endl;
-    rbTree.remove(45);
-    rbTree.printTree("中序遍历"); // 打印红黑树结构
-    rbTree.printTree("层级遍历");
+    std::cout << "删除 31" << std::endl;
+    rbTree.remove(31);
+    rbTree.printTree("删除根结点31后的遍历"); // 打印红黑树结构
     std::cout <<  std::endl;
     std::cout << "删除 99" << std::endl;
     rbTree.remove(99);
-    rbTree.printTree("中序遍历");  // 打印红黑树结构
-    rbTree.printTree("层级遍历");
+    rbTree.printTree("删除根结点99后的遍历"); // 打印红黑树结构
+
      std::cout << std::endl;
      std::cout << "删除 11" << std::endl;
     rbTree.remove(11);
-    rbTree.printTree("中序遍历");  // 打印红黑树结构
-    rbTree.printTree("层级遍历");
+    rbTree.printTree("删除根结点11后的遍历"); // 打印红黑树结构
+
     std::cout << std::endl;
     std::cout << "删除 100" << std::endl;
     rbTree.remove(100);
-    rbTree.printTree("中序遍历"); // 打印红黑树结构
-    rbTree.printTree("层级遍历");
+    rbTree.printTree("删除根结点100后的遍历"); // 打印红黑树结构
+
     //std::cout << "\n删除后红黑树结构（中序遍历）:" << std::endl;
     //rbTree.printTree();
 
